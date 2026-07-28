@@ -16,7 +16,7 @@
 # SPDX-License-Identifier: Apache-2.0
 
 # --- Optional: gcloud SDK for Vertex AI users ---
-FROM registry.access.redhat.com/ubi10@sha256:9d3b5102e7ae4f82914a1791610b75acef134b93158be6005b6ae9218c163550 as gcloud-preparer
+FROM registry.access.redhat.com/ubi10@sha256:eb7b37c778c77760191b979f666258250fee158d5b0ae70b0f1de5d00b9cf698 as gcloud-preparer
 ARG TARGETARCH
 ARG ENABLE_GCLOUD="1"
 
@@ -35,7 +35,7 @@ RUN set -eux; \
     /opt/google-cloud-sdk/install.sh -q
 
 # --- CLI tools (git, kubectl, jq, etc.) ---
-FROM registry.access.redhat.com/ubi10@sha256:9d3b5102e7ae4f82914a1791610b75acef134b93158be6005b6ae9218c163550 AS tools
+FROM registry.access.redhat.com/ubi10@sha256:eb7b37c778c77760191b979f666258250fee158d5b0ae70b0f1de5d00b9cf698 AS tools
 ARG TARGETARCH
 RUN mkdir -p /opt/tools/bin /opt/tools/lib64
 COPY install-scripts/ /tmp/install-scripts/
