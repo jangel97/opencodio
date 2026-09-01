@@ -42,7 +42,7 @@ COPY install-scripts/ /tmp/install-scripts/
 RUN for s in /tmp/install-scripts/*.sh; do bash "$s"; done
 
 # --- Main image: Red Hat Hardened (distroless) Python ---
-FROM registry.access.redhat.com/hi/python@sha256:a9a71f12bc1767e8a0d0e157bf465cd0340e7a56c89aa89befd9b92cb09d393e
+FROM registry.access.redhat.com/hi/python@sha256:7a791d7b7716198e2bd161e683c401637771270a569bfa0bcb5758a12532e43a
 
 USER root
 ENV HOME=/home/opencodio
